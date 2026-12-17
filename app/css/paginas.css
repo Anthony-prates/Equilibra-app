@@ -1,0 +1,56 @@
+.pagina-acesso {
+  display: flex;
+  min-height: calc(100vh - 60px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.caixa-acesso {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.caixa-acesso .botao {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.caixa-acesso .rodape {
+  margin: 16px 0 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.vazio {
+  padding: 28px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.barra-busca {
+  margin-bottom: 14px;
+}
+
+.previa-parcela {
+  margin: 0 0 14px;
+  color: var(--verde);
+}
+
+@media (max-width: 700px) {
+  .linha-campos {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cabecalho-pagina .botao {
+    width: 100%;
+    text-align: center;
+  }
+}
