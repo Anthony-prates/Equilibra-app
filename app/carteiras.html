@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carteiras - Equilibra</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="carteiras.html">Equilibra</a>
+    <nav>
+      <span id="nome-usuario"></span>
+      <button id="btn-sair" class="botao-link" type="button">Sair</button>
+    </nav>
+  </header>
+  <main class="conteudo">
+    <div class="cabecalho-pagina">
+      <h1>Minhas carteiras</h1>
+      <button id="btn-nova" class="botao" type="button">+ Nova carteira</button>
+    </div>
+    <div id="mensagem" class="mensagem oculto" role="alert"></div>
+    <div id="lista" class="grade"></div>
+    <p id="vazio" class="vazio oculto">Você ainda não tem carteiras. Crie a primeira.</p>
+  </main>
+
+  <dialog id="dlg-carteira">
+    <h2 id="titulo-dlg">Nova carteira</h2>
+    <div id="msg-dlg" class="mensagem oculto" role="alert"></div>
+    <form id="form-carteira" novalidate>
+      <div class="campo">
+        <label for="nome-carteira">Nome da carteira</label>
+        <input id="nome-carteira" type="text" maxlength="50">
+      </div>
+      <div class="botoes-dialogo">
+        <button id="btn-cancelar" class="botao botao-secundario" type="button">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="../src/pages/carteiras.js"></script>
+</body>
+</html>

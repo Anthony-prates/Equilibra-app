@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartões - Equilibra</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="carteiras.html">Equilibra</a>
+    <nav>
+      <span id="nome-usuario"></span>
+      <button id="btn-sair" class="botao-link" type="button">Sair</button>
+    </nav>
+  </header>
+  <main class="conteudo">
+    <a class="voltar" href="carteiras.html">&lsaquo; Carteiras</a>
+    <div class="cabecalho-pagina">
+      <h1 id="titulo">Cartões</h1>
+      <button id="btn-novo" class="botao" type="button">+ Novo cartão</button>
+    </div>
+    <div id="mensagem" class="mensagem oculto" role="alert"></div>
+    <div id="area-tabela" class="tabela-rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Cartão</th>
+            <th>Tipo</th>
+            <th class="numero">Limite</th>
+            <th class="numero">Venc. fatura</th>
+            <th class="numero">Melhor dia</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+    <p id="vazio" class="vazio oculto">Nenhum cartão nesta carteira. Cadastre o primeiro.</p>
+  </main>
+
+  <dialog id="dlg-cartao">
+    <h2 id="titulo-dlg">Novo cartão</h2>
+    <div id="msg-dlg" class="mensagem oculto" role="alert"></div>
+    <form id="form-cartao" novalidate>
+      <div class="campo">
+        <label for="nome-cartao">Nome do cartão</label>
+        <input id="nome-cartao" type="text" maxlength="50">
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="">Selecione</option>
+          <option value="Crédito">Crédito</option>
+          <option value="Débito">Débito</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="limite">Limite (R$)</label>
+        <input id="limite" type="text" inputmode="decimal" placeholder="5.000,00">
+      </div>
+      <div class="linha-campos">
+        <div class="campo">
+          <label for="vencimento">Vencimento da fatura</label>
+          <input id="vencimento" type="number" min="1" max="31" placeholder="1 a 31">
+        </div>
+        <div class="campo">
+          <label for="melhor-dia">Melhor dia de compra</label>
+          <input id="melhor-dia" type="number" min="1" max="31" placeholder="1 a 31">
+        </div>
+      </div>
+      <div class="botoes-dialogo">
+        <button id="btn-cancelar" class="botao botao-secundario" type="button">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="../src/pages/cartoes.js"></script>
+</body>
+</html>

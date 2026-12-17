@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Equilibra</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="login.html">Equilibra</a>
+  </header>
+  <main class="pagina-acesso">
+    <section class="caixa-acesso">
+      <h1>Entrar</h1>
+      <div id="mensagem" class="mensagem oculto" role="alert"></div>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="identificador">Nome ou e-mail</label>
+          <input id="identificador" type="text" autocomplete="username" placeholder="admin@equilibra.com">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" autocomplete="current-password">
+        </div>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+      <p class="rodape">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </section>
+  </main>
+  <script type="module" src="../src/pages/login.js"></script>
+</body>
+</html>

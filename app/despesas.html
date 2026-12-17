@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despesas - Equilibra</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="carteiras.html">Equilibra</a>
+    <nav>
+      <span id="nome-usuario"></span>
+      <button id="btn-sair" class="botao-link" type="button">Sair</button>
+    </nav>
+  </header>
+  <main class="conteudo">
+    <a id="voltar" class="voltar" href="carteiras.html">&lsaquo; Cartões</a>
+    <div class="cabecalho-pagina">
+      <h1 id="titulo">Despesas</h1>
+      <button id="btn-nova" class="botao" type="button">+ Nova despesa</button>
+    </div>
+    <div id="mensagem" class="mensagem oculto" role="alert"></div>
+
+    <section class="resumo" aria-label="Resumo do limite">
+      <div class="resumo-item"><span>Limite total</span><strong id="res-limite">-</strong></div>
+      <div class="resumo-item"><span>Utilizado</span><strong id="res-utilizado">-</strong></div>
+      <div class="resumo-item"><span>Disponível</span><strong id="res-disponivel">-</strong></div>
+      <div class="resumo-item">
+        <span>Uso do limite: <b id="res-percentual">0%</b></span>
+        <div class="barra"><div id="res-barra"></div></div>
+      </div>
+    </section>
+
+    <div class="campo barra-busca">
+      <label for="busca">Buscar despesa</label>
+      <input id="busca" type="search" placeholder="Descrição ou categoria">
+    </div>
+
+    <div id="area-tabela" class="tabela-rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th class="numero">Parcelas</th>
+            <th class="numero">Valor</th>
+            <th class="numero">Parcela</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+    <p id="vazio" class="vazio oculto">Nenhuma despesa encontrada.</p>
+  </main>
+
+  <dialog id="dlg-despesa">
+    <h2 id="titulo-dlg">Nova despesa</h2>
+    <div id="msg-dlg" class="mensagem oculto" role="alert"></div>
+    <form id="form-despesa" novalidate>
+      <div class="campo">
+        <label for="descricao">Descrição</label>
+        <input id="descricao" type="text" maxlength="80">
+      </div>
+      <div class="campo">
+        <label for="valor">Valor (R$)</label>
+        <input id="valor" type="text" inputmode="decimal" placeholder="1.000,00">
+      </div>
+      <div class="campo">
+        <label for="categoria">Categoria</label>
+        <select id="categoria">
+          <option value="">Selecione</option>
+          <option>Compra</option>
+          <option>Moradia</option>
+          <option>Alimentação</option>
+          <option>Transporte</option>
+          <option>Lazer</option>
+        </select>
+      </div>
+      <div class="campo-check">
+        <input id="parcelada" type="checkbox">
+        <label for="parcelada">Compra parcelada</label>
+      </div>
+      <div id="area-parcelas" class="campo oculto">
+        <label for="parcelas">Quantidade de parcelas</label>
+        <input id="parcelas" type="number" min="1" value="2">
+      </div>
+      <p id="previa" class="previa-parcela oculto"></p>
+      <div class="botoes-dialogo">
+        <button id="btn-cancelar" class="botao botao-secundario" type="button">Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="../src/pages/despesas.js"></script>
+</body>
+</html>
