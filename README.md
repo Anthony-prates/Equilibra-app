@@ -48,28 +48,12 @@ Cada arquivo de `pages/`, `services/` e `validators/` leva o nome do assunto: `c
 
 ## Como executar
 
-O JavaScript usa módulos (`import`/`export`). O Chrome e o Edge não carregam módulos quando a página é aberta direto do disco (clicando duas vezes em `index.html`), então é preciso servir a pasta do projeto por um servidor local. Escolha uma das opções.
-
-### Opção 1: VS Code com Live Server
-
-1. No VS Code, instale a extensão **Live Server** (de Ritwick Dey).
-2. Abra a **pasta raiz do projeto**, a que contém o `index.html`. Não abra só a pasta `app/`, porque as páginas carregam scripts de `src/`, que fica fora dela.
-3. Clique com o botão direito em `index.html` e escolha **Open with Live Server**.
-
-O navegador abre em `http://127.0.0.1:5500`. Para parar, clique em **Port: 5500** na barra inferior do VS Code.
-
-### Opção 2: Python
-
-Com o [Python](https://www.python.org/downloads/) instalado, abra o terminal dentro da pasta do projeto e rode:
+O JavaScript usa módulos (`import`/`export`), que alguns navegadores bloqueiam quando a página é aberta direto do disco. Por isso, rode um servidor local pela pasta do projeto:
 
 ```
-py -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000
 ```
 
-Depois acesse `http://127.0.0.1:8000`. Para parar, `Ctrl+C`. O `--bind 127.0.0.1` impede que outros computadores da rede acessem o projeto.
-
-No Linux e no macOS o comando é o mesmo, trocando `py` por `python3`.
-
-Se o navegador reclamar de "MIME type" ao carregar os scripts, use a Opção 1.
+e acesse `http://localhost:8000`.
 
 Usuário de teste: `admin@equilibra.com` / `123456`. Para voltar aos dados iniciais, limpar o armazenamento do site no navegador.
