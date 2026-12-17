@@ -22,9 +22,13 @@
 }
 
 .caixa-acesso .rodape {
-  margin: 16px 0 0;
+  margin: 20px 0 8px;
   color: var(--texto-suave);
   text-align: center;
+}
+
+.caixa-acesso .rodape + .botao {
+  margin-top: 0;
 }
 
 .vazio {

@@ -1,7 +1,7 @@
 import { listarCarteiras, criarCarteira, renomearCarteira, excluirCarteira } from "../services/carteiras.service.js";
 import { validarCarteira } from "../validators/carteiras.validator.js";
 import { exigirLogin } from "../shared/require-login.js";
-import { botao } from "../shared/elements.js";
+import { botaoIcone } from "../shared/elements.js";
 import { confirmar } from "../shared/confirm.js";
 import { mostrarMensagem, limparMensagem } from "../shared/message.js";
 import { alternarVisibilidade } from "../shared/visibility.js";
@@ -47,8 +47,13 @@ function criarCartaoCarteira(carteira) {
   acoes.className = "acoes";
   acoes.append(
     abrir,
-    botao("Renomear", "botao-link", () => abrirDialogo(carteira)),
-    botao("Excluir", "botao-link botao-link-perigo", () => excluir(carteira))
+    botaoIcone("editar", "Renomear", () => abrirDialogo(carteira), {
+      descricao: "Renomear a carteira " + carteira.nome,
+    }),
+    botaoIcone("excluir", "Excluir", () => excluir(carteira), {
+      classe: "botao-icone-perigo",
+      descricao: "Excluir a carteira " + carteira.nome,
+    })
   );
 
   item.append(titulo, total, acoes);

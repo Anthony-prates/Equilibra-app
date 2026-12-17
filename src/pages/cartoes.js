@@ -2,7 +2,7 @@ import { listarCartoes, criarCartao, atualizarCartao, excluirCartao } from "../s
 import { validarCartao } from "../validators/cartoes.validator.js";
 import { obterCarteira } from "../services/carteiras.service.js";
 import { exigirLogin } from "../shared/require-login.js";
-import { botao, celula } from "../shared/elements.js";
+import { botaoIcone, linkIcone, celula } from "../shared/elements.js";
 import { confirmar } from "../shared/confirm.js";
 import { mostrarMensagem, limparMensagem } from "../shared/message.js";
 import { alternarVisibilidade, ocultar } from "../shared/visibility.js";
@@ -52,17 +52,20 @@ async function carregarCartoes() {
 function criarLinha(cartao) {
   const linha = document.createElement("tr");
 
-  const fatura = document.createElement("a");
-  fatura.href = urlDespesas(cartao.id);
-  fatura.textContent = "Fatura";
-
   const acoes = document.createElement("td");
   const grupo = document.createElement("div");
   grupo.className = "acoes";
   grupo.append(
-    fatura,
-    botao("Editar", "botao-link", () => abrirDialogo(cartao)),
-    botao("Excluir", "botao-link botao-link-perigo", () => excluir(cartao))
+    linkIcone("fatura", "Ver fatura", urlDespesas(cartao.id), {
+      descricao: "Ver a fatura do cartão " + cartao.nome,
+    }),
+    botaoIcone("editar", "Editar", () => abrirDialogo(cartao), {
+      descricao: "Editar o cartão " + cartao.nome,
+    }),
+    botaoIcone("excluir", "Excluir", () => excluir(cartao), {
+      classe: "botao-icone-perigo",
+      descricao: "Excluir o cartão " + cartao.nome,
+    })
   );
   acoes.append(grupo);
 

@@ -9,7 +9,7 @@ import { validarDespesa } from "../validators/despesas.validator.js";
 import { valorParcela } from "../utils/calculations.js";
 import { obterCartao } from "../services/cartoes.service.js";
 import { exigirLogin } from "../shared/require-login.js";
-import { botao, celula } from "../shared/elements.js";
+import { botaoIcone, celula } from "../shared/elements.js";
 import { confirmar } from "../shared/confirm.js";
 import { mostrarMensagem, limparMensagem } from "../shared/message.js";
 import { alternarVisibilidade, ocultar } from "../shared/visibility.js";
@@ -90,8 +90,13 @@ function criarLinha(despesa) {
   const grupo = document.createElement("div");
   grupo.className = "acoes";
   grupo.append(
-    botao("Editar", "botao-link", () => abrirDialogo(despesa)),
-    botao("Excluir", "botao-link botao-link-perigo", () => excluir(despesa))
+    botaoIcone("editar", "Editar", () => abrirDialogo(despesa), {
+      descricao: "Editar a despesa " + despesa.descricao,
+    }),
+    botaoIcone("excluir", "Excluir", () => excluir(despesa), {
+      classe: "botao-icone-perigo",
+      descricao: "Excluir a despesa " + despesa.descricao,
+    })
   );
   acoes.append(grupo);
 

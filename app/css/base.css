@@ -84,14 +84,6 @@ a:not([class]):hover {
   color: var(--texto-suave);
 }
 
-.topo nav .botao-link {
-  color: var(--texto-suave);
-}
-
-.topo nav .botao-link:hover {
-  color: var(--texto);
-}
-
 .conteudo {
   max-width: 1000px;
   margin: 0 auto;
@@ -108,14 +100,7 @@ a:not([class]):hover {
 }
 
 .voltar {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: var(--texto-suave);
-  text-decoration: none;
-}
-
-.voltar:hover {
-  color: var(--texto);
+  margin-bottom: 12px;
 }
 
 .oculto {

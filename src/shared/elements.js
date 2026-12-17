@@ -15,3 +15,26 @@ export function botao(texto, classe, aoClicar) {
   b.addEventListener("click", aoClicar);
   return b;
 }
+
+function comoIcone(elemento, icone, rotulo, opcoes) {
+  elemento.classList.add("botao-icone", "icone", "icone-" + icone);
+  if (opcoes.classe) {
+    elemento.classList.add(opcoes.classe);
+  }
+  elemento.setAttribute("aria-label", opcoes.descricao || rotulo);
+  elemento.dataset.tooltip = rotulo;
+  return elemento;
+}
+
+export function botaoIcone(icone, rotulo, aoClicar, opcoes = {}) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.addEventListener("click", aoClicar);
+  return comoIcone(b, icone, rotulo, opcoes);
+}
+
+export function linkIcone(icone, rotulo, href, opcoes = {}) {
+  const a = document.createElement("a");
+  a.href = href;
+  return comoIcone(a, icone, rotulo, opcoes);
+}
