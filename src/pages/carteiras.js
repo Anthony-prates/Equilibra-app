@@ -48,7 +48,7 @@ function criarCartaoCarteira(carteira) {
   acoes.append(
     abrir,
     botao("Renomear", "botao-link", () => abrirDialogo(carteira)),
-    botao("Excluir", "botao-link", () => excluir(carteira))
+    botao("Excluir", "botao-link botao-link-perigo", () => excluir(carteira))
   );
 
   item.append(titulo, total, acoes);

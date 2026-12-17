@@ -1,16 +1,24 @@
 :root {
-  --fundo: #020202;
-  --superficie: #141414;
-  --campo: #2e2e2e;
-  --borda: #424242;
-  --texto: #ffffff;
-  --texto-suave: #c9c9c9;
-  --cabecalho: #94a3b2;
+  color-scheme: dark;
+  scrollbar-color: var(--borda-forte) var(--campo);
+
+  --fundo: #0e1210;
+  --superficie: #161c19;
+  --campo: #1f2723;
+  --borda: #2b3631;
+  --borda-forte: #66756d;
+  --texto: #e9f0ec;
+  --texto-suave: #a7b3ad;
+  --cabecalho: #8fa39a;
   --verde: #1cd660;
-  --azul: #1c7ed6;
+  --verde-hover: #3de077;
+  --verde-fundo: rgba(28, 214, 96, 0.12);
   --erro: #ff6b6b;
+  --erro-fundo: rgba(255, 107, 107, 0.12);
   --aviso: #f5b942;
   --raio: 8px;
+  --raio-grande: 12px;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -40,7 +48,17 @@ h2 {
 }
 
 a {
-  color: var(--azul);
+  color: var(--verde);
+  text-underline-offset: 3px;
+}
+
+a:not([class]):hover {
+  color: var(--verde-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--verde-hover);
+  outline-offset: 2px;
 }
 
 .topo {
@@ -64,6 +82,14 @@ a {
   align-items: center;
   gap: 16px;
   color: var(--texto-suave);
+}
+
+.topo nav .botao-link {
+  color: var(--texto-suave);
+}
+
+.topo nav .botao-link:hover {
+  color: var(--texto);
 }
 
 .conteudo {

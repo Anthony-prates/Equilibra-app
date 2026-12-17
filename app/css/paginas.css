@@ -11,8 +11,9 @@
   max-width: 400px;
   padding: 28px;
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-radius: var(--raio-grande);
   background: var(--superficie);
+  box-shadow: var(--sombra);
 }
 
 .caixa-acesso .botao {
@@ -28,8 +29,8 @@
 
 .vazio {
   padding: 28px;
-  border: 1px dashed var(--borda);
-  border-radius: var(--raio);
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio-grande);
   color: var(--texto-suave);
   text-align: center;
 }

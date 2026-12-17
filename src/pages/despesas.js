@@ -91,7 +91,7 @@ function criarLinha(despesa) {
   grupo.className = "acoes";
   grupo.append(
     botao("Editar", "botao-link", () => abrirDialogo(despesa)),
-    botao("Excluir", "botao-link", () => excluir(despesa))
+    botao("Excluir", "botao-link botao-link-perigo", () => excluir(despesa))
   );
   acoes.append(grupo);
 

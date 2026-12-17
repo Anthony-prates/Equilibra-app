@@ -62,7 +62,7 @@ function criarLinha(cartao) {
   grupo.append(
     fatura,
     botao("Editar", "botao-link", () => abrirDialogo(cartao)),
-    botao("Excluir", "botao-link", () => excluir(cartao))
+    botao("Excluir", "botao-link botao-link-perigo", () => excluir(cartao))
   );
   acoes.append(grupo);
 

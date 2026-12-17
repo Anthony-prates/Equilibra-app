@@ -9,27 +9,43 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
-.botao:hover {
-  filter: brightness(1.1);
+.botao:hover:not(:disabled) {
+  border-color: var(--verde-hover);
+  background: var(--verde-hover);
+}
+
+.botao:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .botao-secundario {
   background: transparent;
-  border-color: var(--borda);
+  border-color: var(--borda-forte);
   color: var(--texto);
 }
 
-.botao-secundario:hover {
+.botao-secundario:hover:not(:disabled) {
   border-color: var(--texto-suave);
-  filter: none;
+  background: var(--campo);
 }
 
 .botao-perigo {
   background: transparent;
   border-color: var(--erro);
   color: var(--erro);
+}
+
+.botao-perigo:hover:not(:disabled) {
+  border-color: var(--erro);
+  background: var(--erro-fundo);
 }
 
 .botao-pequeno {
@@ -41,10 +57,24 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--azul);
+  color: var(--verde);
   font: inherit;
   cursor: pointer;
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.botao-link:hover {
+  color: var(--verde-hover);
+}
+
+.botao-link-perigo {
+  color: var(--erro);
+}
+
+.botao-link-perigo:hover {
+  color: var(--erro);
+  text-decoration-thickness: 2px;
 }
 
 .campo {
@@ -63,27 +93,40 @@
 .campo select {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-forte);
   border-radius: var(--raio);
   background: var(--campo);
   color: var(--texto);
   font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo input:hover,
+.campo select:hover {
+  border-color: var(--texto-suave);
 }
 
 .campo input::placeholder {
   color: var(--texto-suave);
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .campo input:focus,
 .campo select:focus {
-  outline: 2px solid var(--azul);
-  outline-offset: 1px;
+  border-color: var(--verde);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px var(--verde-fundo);
 }
 
 .campo-invalido input,
 .campo-invalido select {
   border-color: var(--erro);
+}
+
+.campo-invalido input:focus,
+.campo-invalido select:focus {
+  border-color: var(--erro);
+  box-shadow: 0 0 0 3px var(--erro-fundo);
 }
 
 .linha-campos {
@@ -105,6 +148,7 @@
 .campo-check input {
   width: 18px;
   height: 18px;
+  accent-color: var(--verde);
 }
 
 .mensagem {
@@ -116,16 +160,18 @@
 
 .mensagem.erro {
   border-color: var(--erro);
+  background: var(--erro-fundo);
   color: var(--erro);
 }
 
 .mensagem.sucesso {
   border-color: var(--verde);
+  background: var(--verde-fundo);
   color: var(--verde);
 }
 
 .mensagem.info {
-  border-color: var(--borda);
+  border-color: var(--borda-forte);
   color: var(--texto-suave);
 }
 
@@ -138,8 +184,14 @@
 .cartao-item {
   padding: 18px;
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-radius: var(--raio-grande);
   background: var(--superficie);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cartao-item:hover {
+  border-color: var(--borda-forte);
+  box-shadow: var(--sombra);
 }
 
 .cartao-item p {
@@ -157,7 +209,7 @@
 .tabela-rolagem {
   overflow-x: auto;
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-radius: var(--raio-grande);
 }
 
 table {
@@ -170,7 +222,10 @@ th {
   background: var(--campo);
   color: var(--cabecalho);
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -179,27 +234,30 @@ td {
   border-top: 1px solid var(--borda);
 }
 
-tbody tr:nth-child(even) {
-  background: var(--superficie);
+tbody tr:hover {
+  background: var(--campo);
 }
 
 td.numero,
 th.numero {
   text-align: right;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 dialog {
   width: min(440px, 92vw);
   padding: 22px;
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-radius: var(--raio-grande);
   background: var(--superficie);
   color: var(--texto);
+  box-shadow: var(--sombra);
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
 }
 
 .botoes-dialogo {
@@ -219,7 +277,7 @@ dialog::backdrop {
 .resumo-item {
   padding: 14px 16px;
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-radius: var(--raio-grande);
   background: var(--superficie);
 }
 
@@ -234,9 +292,9 @@ dialog::backdrop {
 }
 
 .barra {
-  height: 12px;
+  height: 10px;
   margin-top: 10px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--campo);
   overflow: hidden;
 }
