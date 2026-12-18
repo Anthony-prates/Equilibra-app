@@ -18,8 +18,3 @@ export function converterMoeda(texto) {
   const numero = Number(limpo);
   return Number.isFinite(numero) ? Math.round(numero * 100) / 100 : null;
 }
-
-export function somarValores(valores) {
-  const centavos = valores.reduce((total, v) => total + Math.round(v * 100), 0);
-  return centavos / 100;
-}

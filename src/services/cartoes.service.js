@@ -1,34 +1,21 @@
-import { carregar, salvar, proximoId } from "../storage/storage.js";
-import { carteiraDoUsuario, cartaoDoUsuario } from "../storage/ownership.js";
+import { requisitar } from "./http.js";
 
-export async function listarCartoes(carteiraId) {
-  const dados = carregar();
-  carteiraDoUsuario(dados, carteiraId);
-  return dados.cartoes.filter((c) => c.carteiraId === Number(carteiraId)).map((c) => ({ ...c }));
+export function listarCartoes(carteiraId) {
+  return requisitar("GET", `/carteiras/${carteiraId}/cartoes`);
 }
 
-export async function obterCartao(id) {
-  const dados = carregar();
-  return { ...cartaoDoUsuario(dados, id) };
+export function obterCartao(id) {
+  return requisitar("GET", `/cartoes/${id}`);
 }
 
 export async function criarCartao(carteiraId, cartao) {
-  const dados = carregar();
-  carteiraDoUsuario(dados, carteiraId);
-  dados.cartoes.push({ ...cartao, id: proximoId(dados.cartoes), carteiraId: Number(carteiraId) });
-  salvar(dados);
+  await requisitar("POST", `/carteiras/${carteiraId}/cartoes`, cartao);
 }
 
 export async function atualizarCartao(id, cartao) {
-  const dados = carregar();
-  Object.assign(cartaoDoUsuario(dados, id), cartao);
-  salvar(dados);
+  await requisitar("PUT", `/cartoes/${id}`, cartao);
 }
 
 export async function excluirCartao(id) {
-  const dados = carregar();
-  const cartao = cartaoDoUsuario(dados, id);
-  dados.despesas = dados.despesas.filter((d) => d.cartaoId !== cartao.id);
-  dados.cartoes = dados.cartoes.filter((c) => c.id !== cartao.id);
-  salvar(dados);
+  await requisitar("DELETE", `/cartoes/${id}`);
 }
