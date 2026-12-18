@@ -1,11 +1,25 @@
 import { CHAVE_SESSAO } from "../constants/storage-keys.js";
 
-export function idUsuarioLogado() {
-  return Number(sessionStorage.getItem(CHAVE_SESSAO));
+function ler() {
+  try {
+    return JSON.parse(sessionStorage.getItem(CHAVE_SESSAO));
+  } catch (e) {
+    return null;
+  }
 }
 
-export function iniciarSessao(idUsuario) {
-  sessionStorage.setItem(CHAVE_SESSAO, idUsuario);
+export function tokenDaSessao() {
+  const sessao = ler();
+  return sessao ? sessao.token : null;
+}
+
+export function usuarioDaSessao() {
+  const sessao = ler();
+  return sessao ? sessao.usuario : null;
+}
+
+export function iniciarSessao(token, usuario) {
+  sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify({ token, usuario }));
 }
 
 export function encerrarSessao() {
