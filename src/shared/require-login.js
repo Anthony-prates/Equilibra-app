@@ -8,8 +8,8 @@ export function exigirLogin() {
     return null;
   }
   document.getElementById("nome-usuario").textContent = "Olá, " + usuario.nome;
-  document.getElementById("btn-sair").addEventListener("click", () => {
-    sair();
+  document.getElementById("btn-sair").addEventListener("click", async () => {
+    await sair();
     window.location.href = ROTAS.login;
   });
   return usuario;
